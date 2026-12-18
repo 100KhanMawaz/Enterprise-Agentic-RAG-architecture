@@ -1,6 +1,11 @@
-from app.core.config import get_settings
+from app.services.ingestion import load_file,chunk_documents
+from pathlib import Path
 
-settings = get_settings()
+docs = load_file(Path("/workspaces/Enterprise-Agentic-RAG-architecture/data/sample_kb/company_it_handbook.md"))
 
-print(f"App Name: {settings.app_name}")
-print(f"App Name: {settings.groq_api_key}")
+print(len(docs[0].page_content))
+
+chunked_docs = chunk_documents(docs)
+
+print(f" number of chunks : {len(chunked_docs)}")
+print(f" lengths of chunks : {len(chunked_docs[0].page_content)}")
